@@ -1,7 +1,7 @@
 import Foundation
 
 enum Palette: String, CaseIterable, Identifiable, Sendable {
-    case peach, lavender, mint, haze, butter
+    case peach, lavender, mint, haze, butter, monet
     var id: Self { self }
 
     var title: LocalizedStringResource {
@@ -11,6 +11,34 @@ enum Palette: String, CaseIterable, Identifiable, Sendable {
         case .mint: "Mint"
         case .haze: "Misty Blue"
         case .butter: "Butter Yellow"
+        case .monet: "Monet"
+        }
+    }
+}
+
+enum DialStyle: String, CaseIterable, Identifiable, Sendable {
+    case scallop, numeral, day, clover
+    var id: Self { self }
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .scallop: "Scallop"
+        case .numeral: "Numeral"
+        case .day: "Day"
+        case .clover: "Clover"
+        }
+    }
+}
+
+enum HandStyle: String, CaseIterable, Identifiable, Sendable {
+    case original, filled, outline
+    var id: Self { self }
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .original: "Original"
+        case .filled: "Filled"
+        case .outline: "Outline"
         }
     }
 }
@@ -27,14 +55,64 @@ enum DialFinish: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
+enum HandMotion: String, CaseIterable, Identifiable, Sendable {
+    case tick, sweep
+    var id: Self { self }
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .tick: "Tick"
+        case .sweep: "Smooth"
+        }
+    }
+}
+
+enum DialPosition: String, CaseIterable, Identifiable, Sendable {
+    case inner, middle, outer
+    var id: Self { self }
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .inner: "Inside"
+        case .middle: "Middle"
+        case .outer: "Outside"
+        }
+    }
+
+    struct Layout {
+        let hourReach: CGFloat
+        let minuteReach: CGFloat
+        let dotRadius: CGFloat
+        let dateRadius: CGFloat
+    }
+
+    // Reference units in the 494-point square. Leave space between the
+    // rounded tip of the minute hand and the inward edge of the date.
+    var layout: Layout {
+        switch self {
+        case .inner: .init(hourReach: 76, minuteReach: 110, dotRadius: 148, dateRadius: 150)
+        case .middle: .init(hourReach: 76.5, minuteReach: 112, dotRadius: 190, dateRadius: 181)
+        case .outer: .init(hourReach: 91, minuteReach: 137, dotRadius: 217, dateRadius: 214)
+        }
+    }
+}
+
 struct ClockSettings: Equatable, Sendable {
     var palette: Palette = .peach
     var finish: DialFinish = .solid
+    var motion: HandMotion = .tick
+    var position: DialPosition = .middle
+    var seed: MonetSeed = .standard
 
-    init(palette: Palette = .peach, finish: DialFinish = .solid) {
-        self.palette = palette
-        self.finish = finish
+    var dial: DialStyle = .scallop
+    var outline = false
+    var handStyle: HandStyle = .original
+
+    var outlinedHour: Bool {
+        handStyle == .outline || (handStyle == .original && dial == .day)
     }
+
+    var outlinedMinute: Bool { handStyle == .outline }
 
     var previewURL: URL? {
         var components = URLComponents()
@@ -42,27 +120,46 @@ struct ClockSettings: Equatable, Sendable {
         components.host = "preview"
         components.queryItems = [
             .init(name: "palette", value: palette.rawValue),
-            .init(name: "finish", value: finish.rawValue)
+            .init(name: "finish", value: finish.rawValue),
+            .init(name: "motion", value: motion.rawValue),
+            .init(name: "position", value: position.rawValue),
+            .init(name: "dial", value: dial.rawValue),
+            .init(name: "outline", value: String(outline)),
+            .init(name: "hands", value: handStyle.rawValue)
         ]
+        if palette == .monet {
+            components.queryItems?.append(.init(name: "seed", value: seed.hex))
+        }
         return components.url
     }
+}
 
+extension ClockSettings {
     init?(url: URL) {
         guard url.scheme == "linellaeclock", url.host == "preview",
-              let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems,
-              let color = items.first(where: { $0.name == "palette" })?.value,
-              let material = items.first(where: { $0.name == "finish" })?.value,
-              let palette = Palette(rawValue: color),
-              let finish = DialFinish(rawValue: material) else { return nil }
-        self.init(palette: palette, finish: finish)
+              let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems else { return nil }
+        func value(_ name: String) -> String? {
+            items.first { $0.name == name }?.value
+        }
+        guard let palette = value("palette").flatMap(Palette.init(rawValue:)),
+              let finish = value("finish").flatMap(DialFinish.init(rawValue:)),
+              let motion = HandMotion(rawValue: value("motion") ?? HandMotion.tick.rawValue),
+              let position = DialPosition(rawValue: value("position") ?? DialPosition.middle.rawValue),
+              let dial = DialStyle(rawValue: value("dial") ?? DialStyle.scallop.rawValue),
+              let outline = Bool(value("outline") ?? "false"),
+              let handStyle = HandStyle(rawValue: value("hands") ?? (outline ? "outline" : "original")),
+              let seed = MonetSeed(hex: value("seed") ?? MonetSeed.standard.hex) else { return nil }
+        self.init(palette: palette, finish: finish, motion: motion, position: position, seed: seed,
+                  dial: dial, outline: outline, handStyle: handStyle)
     }
 }
 
 enum Hand: CaseIterable, Sendable {
     case hour, minute, second
 
-    func degrees(at date: Date, in zone: TimeZone) -> Double {
-        let localTime = date.timeIntervalSinceReferenceDate + Double(zone.secondsFromGMT(for: date))
+    func degrees(at date: Date, in zone: TimeZone, motion: HandMotion = .sweep) -> Double {
+        let time = date.timeIntervalSinceReferenceDate
+        let localTime = (motion == .tick ? floor(time) : time) + Double(zone.secondsFromGMT(for: date))
         let period: Double = switch self {
         case .hour: 43_200
         case .minute: 3_600

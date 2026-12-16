@@ -24,9 +24,10 @@ struct DialColors {
     }
 }
 
-extension Palette {
+extension ClockSettings {
     func colors(dark: Bool) -> DialColors {
-        switch (self, dark) {
+        switch (palette, dark) {
+        case (.monet, _): seed.colors(dark: dark)
         case (.peach, false): .init(0xFFDAD1, 0xA04132, 0xEA7460, 0x58352F, 0x552B23)
         case (.lavender, false): .init(0xE9DDFF, 0x5E4093, 0xAA84E5, 0x3E305D, 0x3D2A59)
         case (.mint, false): .init(0xC1F1DA, 0x13604C, 0x48B990, 0x133F39, 0x133F39)

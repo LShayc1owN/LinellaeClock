@@ -6,14 +6,58 @@ struct ClockTests {
     @Test func defaultAndAllPreviewLinks() throws {
         #expect(ClockSettings().palette == .peach)
         #expect(ClockSettings().finish == .solid)
-        #expect(Palette.allCases.count * DialFinish.allCases.count == 10)
+        #expect(ClockSettings().motion == .tick)
+        #expect(ClockSettings().position == .middle)
+        #expect(Palette.allCases.contains(.monet))
         for palette in Palette.allCases {
             for finish in DialFinish.allCases {
-                let settings = ClockSettings(palette: palette, finish: finish)
-                let url = try #require(settings.previewURL)
-                #expect(ClockSettings(url: url) == settings)
+                for motion in HandMotion.allCases {
+                    for position in DialPosition.allCases {
+                        let settings = ClockSettings(palette: palette, finish: finish, motion: motion,
+                                                     position: position, seed: palette == .monet ? MonetSeed(rgb: 0x008A7F) : .standard)
+                        let url = try #require(settings.previewURL)
+                        #expect(ClockSettings(url: url) == settings)
+                    }
+                }
             }
         }
+    }
+
+    @Test func motionAndOrbitLinks() throws {
+        let base = "linellaeclock://preview?palette=mint&finish=solid"
+        let url = try #require(URL(string: base))
+        #expect(ClockSettings(url: url) == ClockSettings(palette: .mint))
+        for badValue in ["motion=invalid", "position=invalid", "seed=12ab", "seed=GGFF22"] {
+            let invalid = try #require(URL(string: base + "&" + badValue))
+            #expect(ClockSettings(url: invalid) == nil)
+        }
+    }
+
+    @Test func positionsLeaveClearance() {
+        let middle = DialPosition.middle.layout
+        #expect(middle.dotRadius == 190 && middle.dateRadius == 181)
+        #expect(middle.hourReach == 76.5 && middle.minuteReach == 112)
+        let inner = DialPosition.inner.layout
+        let outer = DialPosition.outer.layout
+        #expect(inner.dotRadius + 17.5 < 173)
+        #expect(inner.minuteReach + 15.5 < inner.dateRadius - 17.5)
+        #expect(outer.dateRadius - 22 > 184.5)
+        #expect(outer.dotRadius + 22.5 < 247)
+    }
+
+    @Test func ticksAreAlignedWithWholeSeconds() {
+        for hand in Hand.allCases {
+            for second in [-1.0, 0.0, 59.0, 3599.0, 43_199.0] {
+                let instant = Date(timeIntervalSinceReferenceDate: second)
+                let later = instant.addingTimeInterval(0.875)
+                #expect(hand.degrees(at: instant, in: .gmt, motion: .tick) ==
+                        hand.degrees(at: later, in: .gmt, motion: .tick))
+                #expect(hand.degrees(at: instant, in: .gmt, motion: .sweep) !=
+                        hand.degrees(at: later, in: .gmt, motion: .sweep))
+            }
+        }
+        #expect(Hand.second.degrees(at: Date(timeIntervalSinceReferenceDate: 59.999), in: .gmt, motion: .tick) == 354)
+        #expect(Hand.second.degrees(at: Date(timeIntervalSinceReferenceDate: 60), in: .gmt, motion: .tick) == 0)
     }
 
     @Test(arguments: ["linellaeclock://preview", "linellaeclock://other?palette=mint&finish=solid",

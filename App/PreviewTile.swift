@@ -2,6 +2,7 @@ import SwiftUI
 
 struct PreviewTile: View {
     let settings: ClockSettings
+    let colors: DialColors
     @Environment(\.colorScheme) private var scheme
     @Environment(\.timeZone) private var zone
     @Environment(\.locale) private var locale
@@ -11,7 +12,6 @@ struct PreviewTile: View {
         GeometryReader { proxy in
             let side = min(proxy.size.width, proxy.size.height)
             let tile = RoundedRectangle(cornerRadius: side * 0.225, style: .continuous)
-            let colors = settings.palette.colors(dark: scheme == .dark)
             // The app has no wallpaper access. A soft multicolor backdrop makes both finishes visible.
             LinearGradient(colors: [colors.minute, colors.face, colors.hour],
                            startPoint: .topLeading, endPoint: .bottomTrailing)
@@ -27,11 +27,19 @@ struct PreviewTile: View {
             .shadow(color: colors.hour.opacity(0.15), radius: 22, y: 11)
             .overlay {
                 // Date formatting is independent of frame cadence.
-                TimelineView(.periodic(from: .now, by: 1)) { tick in
+                let start = Date(timeIntervalSinceReferenceDate: floor(Date.now.timeIntervalSinceReferenceDate))
+                TimelineView(.periodic(from: start, by: 1)) { tick in
                     let label = ClockCalendar.label(for: tick.date, locale: locale, zone: zone)
-                    TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { frame in
-                        ClockFace(settings: settings, date: reduceMotion ? tick.date : frame.date,
-                                  zone: zone, dateLabel: label)
+                    Group {
+                        if settings.motion == .sweep && !reduceMotion {
+                            TimelineView(.animation(minimumInterval: 1.0 / 30)) { frame in
+                                ClockFace(settings: settings, colors: colors, date: frame.date,
+                                          zone: zone, dateLabel: label)
+                            }
+                        } else {
+                            ClockFace(settings: settings, colors: colors, date: tick.date,
+                                      zone: zone, dateLabel: label)
+                        }
                     }
                     .accessibilityValue(Text(tick.date, style: .time))
                 }

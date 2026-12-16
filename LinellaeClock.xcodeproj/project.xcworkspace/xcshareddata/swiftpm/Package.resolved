@@ -1,5 +1,5 @@
 {
-  "originHash" : "a1e9ff7fd7df5e42d651631e1b340c1207935daf8bd82d7dd56fee70bc87423b",
+  "originHash" : "16774ec47c202f447698d1adad6e77951a0e08a5ed4b10fcecb0fc0f53bf29af",
   "pins" : [
     {
       "identity" : "clockhandkit",
@@ -8,6 +8,15 @@
       "state" : {
         "revision" : "959188c4384d4040066bf49486faa4bebf33266a",
         "version" : "0.1.2"
+      }
+    },
+    {
+      "identity" : "swift-palettecolor",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/iheanyi/swift-palettecolor.git",
+      "state" : {
+        "revision" : "f0098fe8bd98b7991f623fba7344c52064ddb433",
+        "version" : "0.3.0"
       }
     }
   ],

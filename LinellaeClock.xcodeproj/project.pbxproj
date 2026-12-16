@@ -6,6 +6,32 @@
 	};
 	objectVersion = 77;
 	objects = {
+		BBBBBBBBBBBBBBBBBBBBBBB1 = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/iheanyi/swift-palettecolor.git";
+			requirement = {
+				kind = exactVersion;
+				version = 0.3.0;
+			};
+		};
+		BBBBBBBBBBBBBBBBBBBBBBB2 = {
+			isa = XCSwiftPackageProductDependency;
+			package = BBBBBBBBBBBBBBBBBBBBBBB1;
+			productName = PaletteColor;
+		};
+		BBBBBBBBBBBBBBBBBBBBBBB3 = {
+			isa = PBXBuildFile;
+			productRef = BBBBBBBBBBBBBBBBBBBBBBB2;
+		};
+		BBBBBBBBBBBBBBBBBBBBBBB4 = {
+			isa = XCSwiftPackageProductDependency;
+			package = BBBBBBBBBBBBBBBBBBBBBBB1;
+			productName = PaletteColor;
+		};
+		BBBBBBBBBBBBBBBBBBBBBBB5 = {
+			isa = PBXBuildFile;
+			productRef = BBBBBBBBBBBBBBBBBBBBBBB4;
+		};
 		AAAAAAAAAAAAAAAAAAAAAAA1 = {
 			isa = XCBuildConfiguration;
 			name = Debug;
@@ -146,7 +172,7 @@
 		AAAAAAAAAAAAAAAAAAAAAA12 = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
-			files = ();
+			files = (BBBBBBBBBBBBBBBBBBBBBBB3, );
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		AAAAAAAAAAAAAAAAAAAAAA13 = {
@@ -211,7 +237,7 @@
 			dependencies = (AAAAAAAAAAAAAAAAAAAAAA17, );
 			fileSystemSynchronizedGroups = (AAAAAAAAAAAAAAAAAAAAAAAA, AAAAAAAAAAAAAAAAAAAAAAAB, );
 			name = LinellaeClock;
-			packageProductDependencies = ();
+			packageProductDependencies = (BBBBBBBBBBBBBBBBBBBBBBB2, );
 			productName = LinellaeClock;
 			productReference = AAAAAAAAAAAAAAAAAAAAAA10;
 			productType = "com.apple.product-type.application";
@@ -232,7 +258,7 @@
 		AAAAAAAAAAAAAAAAAAAAAA1D = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
-			files = (AAAAAAAAAAAAAAAAAAAAAAA6, );
+			files = (AAAAAAAAAAAAAAAAAAAAAAA6, BBBBBBBBBBBBBBBBBBBBBBB5, );
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		AAAAAAAAAAAAAAAAAAAAAA1E = {
@@ -279,7 +305,7 @@
 			dependencies = ();
 			fileSystemSynchronizedGroups = (AAAAAAAAAAAAAAAAAAAAAAAC, AAAAAAAAAAAAAAAAAAAAAAAB, );
 			name = LinellaeClockWidget;
-			packageProductDependencies = (AAAAAAAAAAAAAAAAAAAAAAA5, );
+			packageProductDependencies = (AAAAAAAAAAAAAAAAAAAAAAA5, BBBBBBBBBBBBBBBBBBBBBBB4, );
 			productName = LinellaeClockWidget;
 			productReference = AAAAAAAAAAAAAAAAAAAAAAA7;
 			productType = "com.apple.product-type.app-extension";
@@ -453,7 +479,7 @@
 			knownRegions = (en, "zh-Hans", Base, );
 			mainGroup = AAAAAAAAAAAAAAAAAAAAAA37;
 			minimizedProjectReferenceProxies = 1;
-			packageReferences = (AAAAAAAAAAAAAAAAAAAAAAA4, );
+			packageReferences = (AAAAAAAAAAAAAAAAAAAAAAA4, BBBBBBBBBBBBBBBBBBBBBBB1, );
 			preferredProjectObjectVersion = 77;
 			productRefGroup = AAAAAAAAAAAAAAAAAAAAAA36;
 			projectDirPath = "";
