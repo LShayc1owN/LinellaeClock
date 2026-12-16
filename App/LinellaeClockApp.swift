@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct ScallopClockApp: App {
+struct LinellaeClockApp: App {
     var body: some Scene {
         WindowGroup { PaletteStudio() }
     }
@@ -21,7 +21,7 @@ private struct PaletteStudio: View {
             ScrollView {
                 VStack(spacing: 0) {
                     HStack {
-                        Text("Scallop Clock")
+                        Text("LinellaeClock")
                             .font(.system(.largeTitle, design: .rounded, weight: .bold))
                             .tracking(-1.2)
                             .minimumScaleFactor(0.7)
@@ -140,7 +140,7 @@ private struct HelpSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     Label("Touch and hold an empty area on your Home Screen. Tap Edit, then Add Widget.", systemImage: "hand.tap")
-                    Label("Search for Scallop Clock and add the small clock.", systemImage: "plus.square.dashed")
+                    Label("Search for LinellaeClock and add the small clock.", systemImage: "plus.square.dashed")
                     Label("Touch and hold your clock and choose Edit Widget to set its color and finish.", systemImage: "paintpalette")
                 }
                 .labelStyle(.titleAndIcon)

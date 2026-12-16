@@ -19,10 +19,10 @@ final class AppearanceChecks: XCTestCase {
         app.launch()
         XCUIDevice.shared.press(.home)
         Thread.sleep(forTimeInterval: 1)
-        let icon = home.icons["Scallop Clock"].firstMatch
+        let icon = home.icons["LinellaeClock"].firstMatch
         if !icon.exists || !icon.isHittable { home.swipeLeft() }
         try XCTSkipUnless(icon.exists && icon.frame.width > 130, "Install a widget on the Home Screen first.")
-        if home.icons.matching(identifier: "Scallop Clock").count < 2 {
+        if home.icons.matching(identifier: "LinellaeClock").count < 2 {
             icon.press(forDuration: 0.9)
             try tap(["编辑主屏幕", "Edit Home Screen"])
             try tap(["编辑", "Edit"])
@@ -34,9 +34,9 @@ final class AppearanceChecks: XCTestCase {
             search.tap()
             let onboarding = home.buttons.matching(NSPredicate(format: "label IN %@", ["继续", "Continue"])).firstMatch
             if onboarding.exists && onboarding.isHittable { onboarding.tap() }
-            search.typeText("Scallop")
+            search.typeText("LinellaeClock")
             Thread.sleep(forTimeInterval: 1)
-            let result = home.staticTexts["Scallop Clock"].firstMatch
+            let result = home.staticTexts["LinellaeClock"].firstMatch
             guard result.waitForExistence(timeout: 4) else {
                 throw TestIssue.unavailable
             }
@@ -46,7 +46,7 @@ final class AppearanceChecks: XCTestCase {
             try tap(["完成", "Done"])
         }
         Thread.sleep(forTimeInterval: 2)
-        XCTAssertEqual(home.icons.matching(identifier: "Scallop Clock").count, 2)
+        XCTAssertEqual(home.icons.matching(identifier: "LinellaeClock").count, 2)
     }
 
     func testHomeScreenStyles() throws {
@@ -54,7 +54,7 @@ final class AppearanceChecks: XCTestCase {
         app.launch()
         XCUIDevice.shared.press(.home)
         Thread.sleep(forTimeInterval: 1)
-        let icon = home.icons["Scallop Clock"].firstMatch
+        let icon = home.icons["LinellaeClock"].firstMatch
         if !icon.exists || !icon.isHittable { home.swipeLeft() }
         try XCTSkipUnless(icon.exists && icon.frame.width > 130)
         home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.54)).press(forDuration: 1.4)

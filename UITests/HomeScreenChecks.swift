@@ -8,7 +8,7 @@ final class HomeScreenChecks: XCTestCase {
     func testInstallWidget() throws {
         app.launch()
         try showHomePage()
-        let icon = home.icons["Scallop Clock"].firstMatch
+        let icon = home.icons["LinellaeClock"].firstMatch
         if icon.frame.width < 130 {
             // A fresh simulator installation may not register its widget until the
             // first ordinary launch from SpringBoard, especially on iOS 18.
@@ -35,7 +35,7 @@ final class HomeScreenChecks: XCTestCase {
     private func showHomePage() throws {
         XCUIDevice.shared.press(.home)
         Thread.sleep(forTimeInterval: 1)
-        let icon = home.icons["Scallop Clock"].firstMatch
+        let icon = home.icons["LinellaeClock"].firstMatch
         if !icon.exists || !icon.isHittable {
             home.swipeLeft()
         }

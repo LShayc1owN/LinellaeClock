@@ -8,7 +8,7 @@
             <key>CFBundleURLName</key>
             <string>$(PRODUCT_BUNDLE_IDENTIFIER).preview</string>
             <key>CFBundleURLSchemes</key>
-            <array><string>scallopclock</string></array>
+            <array><string>linellaeclock</string></array>
         </dict>
     </array>
 </dict>

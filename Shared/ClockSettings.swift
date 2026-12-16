@@ -38,7 +38,7 @@ struct ClockSettings: Equatable, Sendable {
 
     var previewURL: URL? {
         var components = URLComponents()
-        components.scheme = "scallopclock"
+        components.scheme = "linellaeclock"
         components.host = "preview"
         components.queryItems = [
             .init(name: "palette", value: palette.rawValue),
@@ -48,7 +48,7 @@ struct ClockSettings: Equatable, Sendable {
     }
 
     init?(url: URL) {
-        guard url.scheme == "scallopclock", url.host == "preview",
+        guard url.scheme == "linellaeclock", url.host == "preview",
               let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems,
               let color = items.first(where: { $0.name == "palette" })?.value,
               let material = items.first(where: { $0.name == "finish" })?.value,

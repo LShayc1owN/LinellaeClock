@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import ScallopClock
+@testable import LinellaeClock
 
 struct ClockTests {
     @Test func defaultAndAllPreviewLinks() throws {
@@ -16,8 +16,8 @@ struct ClockTests {
         }
     }
 
-    @Test(arguments: ["scallopclock://preview", "scallopclock://other?palette=mint&finish=solid",
-                      "https://preview?palette=mint&finish=solid", "scallopclock://preview?palette=x&finish=solid"])
+    @Test(arguments: ["linellaeclock://preview", "linellaeclock://other?palette=mint&finish=solid",
+                      "https://preview?palette=mint&finish=solid", "linellaeclock://preview?palette=x&finish=solid"])
     func invalidPreviewsAreIgnored(_ link: String) throws {
         let url = try #require(URL(string: link))
         #expect(ClockSettings(url: url) == nil)

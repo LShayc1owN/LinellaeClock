@@ -2,7 +2,7 @@ import SwiftUI
 import WidgetKit
 
 /// One crest per hour, with shallow valleys halfway between hours.
-struct Scallop: Shape {
+struct ScallopShape: Shape {
     func path(in rect: CGRect) -> Path {
         let scale = min(rect.width, rect.height) / 369
         let step = Double.pi / 12
@@ -87,7 +87,7 @@ struct ClockFace: View {
             let colors = settings.palette.colors(dark: scheme == .dark)
             let solid = settings.finish == .solid || reduceTransparency
             ZStack {
-                Scallop()
+                ScallopShape()
                     .fill(accented ? Color.white : colors.face)
                     .frame(width: 369 * scale, height: 369 * scale)
                     .opacity(accented ? (solid ? 0.31 : 0.15) : (solid ? 1 : 0.68))

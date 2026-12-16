@@ -21,7 +21,7 @@ final class EditChecks: XCTestCase {
         app.launch()
         XCUIDevice.shared.press(.home)
         Thread.sleep(forTimeInterval: 1)
-        let icon = home.icons["Scallop Clock"].firstMatch
+        let icon = home.icons["LinellaeClock"].firstMatch
         if !icon.exists || !icon.isHittable { home.swipeLeft() }
         try XCTSkipUnless(icon.exists && icon.frame.width > 130, "Add the widget before testing its configuration.")
         icon.press(forDuration: 0.9)

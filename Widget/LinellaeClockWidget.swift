@@ -18,7 +18,7 @@ extension DialFinish: AppEnum {
 }
 
 struct ClockIntent: WidgetConfigurationIntent {
-    static let title: LocalizedStringResource = "Scallop Clock"
+    static let title: LocalizedStringResource = "LinellaeClock"
 
     @Parameter(title: "Color", default: .peach)
     var palette: Palette
@@ -67,13 +67,13 @@ struct WidgetFace: View {
 }
 
 @main
-struct ScallopClockWidget: Widget {
+struct LinellaeClockWidget: Widget {
     var body: some WidgetConfiguration {
-        AppIntentConfiguration(kind: "ScallopClock", intent: ClockIntent.self,
+        AppIntentConfiguration(kind: "LinellaeClock", intent: ClockIntent.self,
                                provider: ClockProvider()) { entry in
             WidgetFace(entry: entry)
         }
-        .configurationDisplayName("Scallop Clock")
+        .configurationDisplayName("LinellaeClock")
         .description("Watch the date circle the dial with the seconds.")
         .supportedFamilies([.systemSmall])
         .contentMarginsDisabled()

@@ -4,7 +4,7 @@
 #import <objc/runtime.h>
 #import <os/log.h>
 
-@protocol ScallopDescriptor <NSObject>
+@protocol LinellaeClockDescriptor <NSObject>
 @property (nonatomic, readonly) NSString *kind;
 @property (nonatomic) BOOL backgroundRemovable;
 @property (nonatomic) BOOL transparent;
@@ -14,24 +14,24 @@
 
 // Replace just our descriptor while preserving all other WidgetKit fields, including
 // the AppIntent configuration. Don't assume a fixed list of keys in the result.
-@interface ScallopBlur : NSObject <NSKeyedArchiverDelegate>
+@interface LinellaeClockBlur : NSObject <NSKeyedArchiverDelegate>
 @property (nonatomic) BOOL replaced;
 @end
 
 typedef void (^DescriptorReply)(id);
 static void (*fetchOriginal)(id, SEL, DescriptorReply);
 
-@implementation ScallopBlur
+@implementation LinellaeClockBlur
 
 - (id)archiver:(NSKeyedArchiver *)archiver willEncodeObject:(id)object {
     Class descriptorClass = NSClassFromString(@"CHSWidgetDescriptor");
     if (self.replaced || !descriptorClass || ![object isKindOfClass:descriptorClass] ||
         ![object respondsToSelector:@selector(kind)] ||
-        ![[(id<ScallopDescriptor>)object kind] isEqualToString:@"ScallopClock"] ||
+        ![[(id<LinellaeClockDescriptor>)object kind] isEqualToString:@"LinellaeClock"] ||
         ![object respondsToSelector:@selector(mutableCopyWithZone:)]) {
         return object;
     }
-    id<ScallopDescriptor> copy = [object mutableCopy];
+    id<LinellaeClockDescriptor> copy = [object mutableCopy];
     if (!copy || ![copy respondsToSelector:@selector(setPreferredBackgroundStyle:)] ||
         ![copy respondsToSelector:@selector(setBackgroundRemovable:)] ||
         ![copy respondsToSelector:@selector(setTransparent:)]) {
@@ -54,7 +54,7 @@ static id resultWithBlur(id result) {
             ![result respondsToSelector:@selector(encodeWithCoder:)] ||
             ![cls instancesRespondToSelector:@selector(initWithCoder:)]) return result;
 
-        ScallopBlur *delegate = [ScallopBlur new];
+        LinellaeClockBlur *delegate = [LinellaeClockBlur new];
         NSKeyedArchiver *writer = [[NSKeyedArchiver alloc] initRequiringSecureCoding:YES];
         writer.delegate = delegate;
         [result encodeWithCoder:writer];
@@ -71,7 +71,7 @@ static id resultWithBlur(id result) {
         if (reader.error || ![replacement isMemberOfClass:cls]) return result;
         return replacement;
     } @catch (NSException *exception) {
-        os_log_error(OS_LOG_DEFAULT, "Scallop Clock: using default background (%{public}@)", exception.name);
+        os_log_error(OS_LOG_DEFAULT, "LinellaeClock: using default background (%{public}@)", exception.name);
         return result;
     }
 }

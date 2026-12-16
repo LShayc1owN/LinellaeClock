@@ -26,7 +26,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				GENERATE_INFOPLIST_FILE = YES;
-				SCALLOP_BUNDLE_ID = com.lshayc1own.ScallopClock;
+				LINELLAE_BUNDLE_ID = com.lshayc1own.LinellaeClock;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				DEBUG_INFORMATION_FORMAT = dwarf;
@@ -55,7 +55,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				GENERATE_INFOPLIST_FILE = YES;
-				SCALLOP_BUNDLE_ID = com.lshayc1own.ScallopClock;
+				LINELLAE_BUNDLE_ID = com.lshayc1own.LinellaeClock;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				VALIDATE_PRODUCT = YES;
@@ -134,7 +134,7 @@
 			isa = PBXFileReference;
 			explicitFileType = wrapper.application;
 			includeInIndex = 0;
-			path = ScallopClock.app;
+			path = LinellaeClock.app;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 		AAAAAAAAAAAAAAAAAAAAAA11 = {
@@ -160,7 +160,7 @@
 			containerPortal = AAAAAAAAAAAAAAAAAAAAAA14;
 			proxyType = 1;
 			remoteGlobalIDString = AAAAAAAAAAAAAAAAAAAAAA15;
-			remoteInfo = ScallopClockWidget;
+			remoteInfo = LinellaeClockWidget;
 		};
 		AAAAAAAAAAAAAAAAAAAAAA17 = {
 			isa = PBXTargetDependency;
@@ -171,10 +171,10 @@
 			isa = XCBuildConfiguration;
 			name = Debug;
 			buildSettings = {
-				PRODUCT_BUNDLE_IDENTIFIER = "$(SCALLOP_BUNDLE_ID)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LINELLAE_BUNDLE_ID)";
 				INFOPLIST_FILE = "Config/App.plist";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				INFOPLIST_KEY_CFBundleDisplayName = "Scallop Clock";
+				INFOPLIST_KEY_CFBundleDisplayName = "LinellaeClock";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -186,10 +186,10 @@
 			isa = XCBuildConfiguration;
 			name = Release;
 			buildSettings = {
-				PRODUCT_BUNDLE_IDENTIFIER = "$(SCALLOP_BUNDLE_ID)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LINELLAE_BUNDLE_ID)";
 				INFOPLIST_FILE = "Config/App.plist";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				INFOPLIST_KEY_CFBundleDisplayName = "Scallop Clock";
+				INFOPLIST_KEY_CFBundleDisplayName = "LinellaeClock";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -210,9 +210,9 @@
 			buildRules = ();
 			dependencies = (AAAAAAAAAAAAAAAAAAAAAA17, );
 			fileSystemSynchronizedGroups = (AAAAAAAAAAAAAAAAAAAAAAAA, AAAAAAAAAAAAAAAAAAAAAAAB, );
-			name = ScallopClock;
+			name = LinellaeClock;
 			packageProductDependencies = ();
-			productName = ScallopClock;
+			productName = LinellaeClock;
 			productReference = AAAAAAAAAAAAAAAAAAAAAA10;
 			productType = "com.apple.product-type.application";
 		};
@@ -220,7 +220,7 @@
 			isa = PBXFileReference;
 			explicitFileType = "wrapper.app-extension";
 			includeInIndex = 0;
-			path = ScallopClockWidget.appex;
+			path = LinellaeClockWidget.appex;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 		AAAAAAAAAAAAAAAAAAAAAA1C = {
@@ -245,9 +245,9 @@
 			isa = XCBuildConfiguration;
 			name = Debug;
 			buildSettings = {
-				PRODUCT_BUNDLE_IDENTIFIER = "$(SCALLOP_BUNDLE_ID).Widget";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LINELLAE_BUNDLE_ID).Widget";
 				INFOPLIST_FILE = "Config/Widget.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Scallop Clock";
+				INFOPLIST_KEY_CFBundleDisplayName = "LinellaeClock";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
 				SKIP_INSTALL = YES;
 				APPLICATION_EXTENSION_API_ONLY = YES;
@@ -257,9 +257,9 @@
 			isa = XCBuildConfiguration;
 			name = Release;
 			buildSettings = {
-				PRODUCT_BUNDLE_IDENTIFIER = "$(SCALLOP_BUNDLE_ID).Widget";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LINELLAE_BUNDLE_ID).Widget";
 				INFOPLIST_FILE = "Config/Widget.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Scallop Clock";
+				INFOPLIST_KEY_CFBundleDisplayName = "LinellaeClock";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
 				SKIP_INSTALL = YES;
 				APPLICATION_EXTENSION_API_ONLY = YES;
@@ -278,9 +278,9 @@
 			buildRules = ();
 			dependencies = ();
 			fileSystemSynchronizedGroups = (AAAAAAAAAAAAAAAAAAAAAAAC, AAAAAAAAAAAAAAAAAAAAAAAB, );
-			name = ScallopClockWidget;
+			name = LinellaeClockWidget;
 			packageProductDependencies = (AAAAAAAAAAAAAAAAAAAAAAA5, );
-			productName = ScallopClockWidget;
+			productName = LinellaeClockWidget;
 			productReference = AAAAAAAAAAAAAAAAAAAAAAA7;
 			productType = "com.apple.product-type.app-extension";
 		};
@@ -288,7 +288,7 @@
 			isa = PBXFileReference;
 			explicitFileType = wrapper.cfbundle;
 			includeInIndex = 0;
-			path = ScallopClockTests.xctest;
+			path = LinellaeClockTests.xctest;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 		AAAAAAAAAAAAAAAAAAAAAA23 = {
@@ -314,7 +314,7 @@
 			containerPortal = AAAAAAAAAAAAAAAAAAAAAA14;
 			proxyType = 1;
 			remoteGlobalIDString = AAAAAAAAAAAAAAAAAAAAAA1B;
-			remoteInfo = ScallopClock;
+			remoteInfo = LinellaeClock;
 		};
 		AAAAAAAAAAAAAAAAAAAAAA27 = {
 			isa = PBXTargetDependency;
@@ -325,8 +325,8 @@
 			isa = XCBuildConfiguration;
 			name = Debug;
 			buildSettings = {
-				PRODUCT_BUNDLE_IDENTIFIER = "$(SCALLOP_BUNDLE_ID).Tests";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ScallopClock.app/ScallopClock";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LINELLAE_BUNDLE_ID).Tests";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LinellaeClock.app/LinellaeClock";
 				BUNDLE_LOADER = "$(TEST_HOST)";
 			};
 		};
@@ -334,8 +334,8 @@
 			isa = XCBuildConfiguration;
 			name = Release;
 			buildSettings = {
-				PRODUCT_BUNDLE_IDENTIFIER = "$(SCALLOP_BUNDLE_ID).Tests";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ScallopClock.app/ScallopClock";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LINELLAE_BUNDLE_ID).Tests";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LinellaeClock.app/LinellaeClock";
 				BUNDLE_LOADER = "$(TEST_HOST)";
 			};
 		};
@@ -352,9 +352,9 @@
 			buildRules = ();
 			dependencies = (AAAAAAAAAAAAAAAAAAAAAA27, );
 			fileSystemSynchronizedGroups = (AAAAAAAAAAAAAAAAAAAAAAAD, );
-			name = ScallopClockTests;
+			name = LinellaeClockTests;
 			packageProductDependencies = ();
-			productName = ScallopClockTests;
+			productName = LinellaeClockTests;
 			productReference = AAAAAAAAAAAAAAAAAAAAAA22;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
@@ -362,7 +362,7 @@
 			isa = PBXFileReference;
 			explicitFileType = wrapper.cfbundle;
 			includeInIndex = 0;
-			path = ScallopClockUITests.xctest;
+			path = LinellaeClockUITests.xctest;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 		AAAAAAAAAAAAAAAAAAAAAA2D = {
@@ -388,7 +388,7 @@
 			containerPortal = AAAAAAAAAAAAAAAAAAAAAA14;
 			proxyType = 1;
 			remoteGlobalIDString = AAAAAAAAAAAAAAAAAAAAAA1B;
-			remoteInfo = ScallopClock;
+			remoteInfo = LinellaeClock;
 		};
 		AAAAAAAAAAAAAAAAAAAAAA31 = {
 			isa = PBXTargetDependency;
@@ -399,16 +399,16 @@
 			isa = XCBuildConfiguration;
 			name = Debug;
 			buildSettings = {
-				PRODUCT_BUNDLE_IDENTIFIER = "$(SCALLOP_BUNDLE_ID).UITests";
-				TEST_TARGET_NAME = ScallopClock;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LINELLAE_BUNDLE_ID).UITests";
+				TEST_TARGET_NAME = LinellaeClock;
 			};
 		};
 		AAAAAAAAAAAAAAAAAAAAAA33 = {
 			isa = XCBuildConfiguration;
 			name = Release;
 			buildSettings = {
-				PRODUCT_BUNDLE_IDENTIFIER = "$(SCALLOP_BUNDLE_ID).UITests";
-				TEST_TARGET_NAME = ScallopClock;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LINELLAE_BUNDLE_ID).UITests";
+				TEST_TARGET_NAME = LinellaeClock;
 			};
 		};
 		AAAAAAAAAAAAAAAAAAAAAA34 = {
@@ -424,9 +424,9 @@
 			buildRules = ();
 			dependencies = (AAAAAAAAAAAAAAAAAAAAAA31, );
 			fileSystemSynchronizedGroups = (AAAAAAAAAAAAAAAAAAAAAAAE, );
-			name = ScallopClockUITests;
+			name = LinellaeClockUITests;
 			packageProductDependencies = ();
-			productName = ScallopClockUITests;
+			productName = LinellaeClockUITests;
 			productReference = AAAAAAAAAAAAAAAAAAAAAA2C;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
