@@ -1,0 +1,465 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+
+	};
+	objectVersion = 77;
+	objects = {
+		AAAAAAAAAAAAAAAAAAAAAAA1 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos";
+				SUPPORTS_MACCATALYST = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				SWIFT_VERSION = 6.0;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				MARKETING_VERSION = 1.0;
+				CURRENT_PROJECT_VERSION = 1;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				SCALLOP_BUNDLE_ID = com.lshayc1own.ScallopClock;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+			};
+		};
+		AAAAAAAAAAAAAAAAAAAAAAA2 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos";
+				SUPPORTS_MACCATALYST = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				SWIFT_VERSION = 6.0;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				MARKETING_VERSION = 1.0;
+				CURRENT_PROJECT_VERSION = 1;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				SCALLOP_BUNDLE_ID = com.lshayc1own.ScallopClock;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				VALIDATE_PRODUCT = YES;
+			};
+		};
+		AAAAAAAAAAAAAAAAAAAAAAA3 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAAA1, AAAAAAAAAAAAAAAAAAAAAAA2, );
+			defaultConfigurationName = Release;
+			defaultConfigurationIsVisible = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAAA4 = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/giljihun/ClockHandKit.git";
+			requirement = {
+				kind = exactVersion;
+				version = 0.1.2;
+			};
+		};
+		AAAAAAAAAAAAAAAAAAAAAAA5 = {
+			isa = XCSwiftPackageProductDependency;
+			package = AAAAAAAAAAAAAAAAAAAAAAA4;
+			productName = ClockHandKit;
+		};
+		AAAAAAAAAAAAAAAAAAAAAAA6 = {
+			isa = PBXBuildFile;
+			productRef = AAAAAAAAAAAAAAAAAAAAAAA5;
+		};
+		AAAAAAAAAAAAAAAAAAAAAAA8 = {
+			isa = PBXBuildFile;
+			fileRef = AAAAAAAAAAAAAAAAAAAAAAA7;
+			settings = {
+				ATTRIBUTES = (RemoveHeadersOnCopy, );
+			};
+		};
+		AAAAAAAAAAAAAAAAAAAAAAA9 = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (AAAAAAAAAAAAAAAAAAAAAAA8, );
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAAAA = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAAAB = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAAAC = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAAAD = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAAAE = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAAAF = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Config;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAA10 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = ScallopClock.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA11 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA12 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA13 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA16 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AAAAAAAAAAAAAAAAAAAAAA14;
+			proxyType = 1;
+			remoteGlobalIDString = AAAAAAAAAAAAAAAAAAAAAA15;
+			remoteInfo = ScallopClockWidget;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA17 = {
+			isa = PBXTargetDependency;
+			target = AAAAAAAAAAAAAAAAAAAAAA15;
+			targetProxy = AAAAAAAAAAAAAAAAAAAAAA16;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA18 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SCALLOP_BUNDLE_ID)";
+				INFOPLIST_FILE = "Config/App.plist";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_CFBundleDisplayName = "Scallop Clock";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+			};
+		};
+		AAAAAAAAAAAAAAAAAAAAAA19 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SCALLOP_BUNDLE_ID)";
+				INFOPLIST_FILE = "Config/App.plist";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_CFBundleDisplayName = "Scallop Clock";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+			};
+		};
+		AAAAAAAAAAAAAAAAAAAAAA1A = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAA18, AAAAAAAAAAAAAAAAAAAAAA19, );
+			defaultConfigurationName = Release;
+			defaultConfigurationIsVisible = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA1B = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAA1A;
+			buildPhases = (AAAAAAAAAAAAAAAAAAAAAA11, AAAAAAAAAAAAAAAAAAAAAA12, AAAAAAAAAAAAAAAAAAAAAA13, AAAAAAAAAAAAAAAAAAAAAAA9, );
+			buildRules = ();
+			dependencies = (AAAAAAAAAAAAAAAAAAAAAA17, );
+			fileSystemSynchronizedGroups = (AAAAAAAAAAAAAAAAAAAAAAAA, AAAAAAAAAAAAAAAAAAAAAAAB, );
+			name = ScallopClock;
+			packageProductDependencies = ();
+			productName = ScallopClock;
+			productReference = AAAAAAAAAAAAAAAAAAAAAA10;
+			productType = "com.apple.product-type.application";
+		};
+		AAAAAAAAAAAAAAAAAAAAAAA7 = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = ScallopClockWidget.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA1C = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA1D = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (AAAAAAAAAAAAAAAAAAAAAAA6, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA1E = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA1F = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SCALLOP_BUNDLE_ID).Widget";
+				INFOPLIST_FILE = "Config/Widget.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Scallop Clock";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+			};
+		};
+		AAAAAAAAAAAAAAAAAAAAAA20 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SCALLOP_BUNDLE_ID).Widget";
+				INFOPLIST_FILE = "Config/Widget.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Scallop Clock";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+			};
+		};
+		AAAAAAAAAAAAAAAAAAAAAA21 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAA1F, AAAAAAAAAAAAAAAAAAAAAA20, );
+			defaultConfigurationName = Release;
+			defaultConfigurationIsVisible = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA15 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAA21;
+			buildPhases = (AAAAAAAAAAAAAAAAAAAAAA1C, AAAAAAAAAAAAAAAAAAAAAA1D, AAAAAAAAAAAAAAAAAAAAAA1E, );
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (AAAAAAAAAAAAAAAAAAAAAAAC, AAAAAAAAAAAAAAAAAAAAAAAB, );
+			name = ScallopClockWidget;
+			packageProductDependencies = (AAAAAAAAAAAAAAAAAAAAAAA5, );
+			productName = ScallopClockWidget;
+			productReference = AAAAAAAAAAAAAAAAAAAAAAA7;
+			productType = "com.apple.product-type.app-extension";
+		};
+		AAAAAAAAAAAAAAAAAAAAAA22 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = ScallopClockTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA23 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA24 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA25 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA26 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AAAAAAAAAAAAAAAAAAAAAA14;
+			proxyType = 1;
+			remoteGlobalIDString = AAAAAAAAAAAAAAAAAAAAAA1B;
+			remoteInfo = ScallopClock;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA27 = {
+			isa = PBXTargetDependency;
+			target = AAAAAAAAAAAAAAAAAAAAAA1B;
+			targetProxy = AAAAAAAAAAAAAAAAAAAAAA26;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA28 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SCALLOP_BUNDLE_ID).Tests";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ScallopClock.app/ScallopClock";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+		};
+		AAAAAAAAAAAAAAAAAAAAAA29 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SCALLOP_BUNDLE_ID).Tests";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ScallopClock.app/ScallopClock";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+		};
+		AAAAAAAAAAAAAAAAAAAAAA2A = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAA28, AAAAAAAAAAAAAAAAAAAAAA29, );
+			defaultConfigurationName = Release;
+			defaultConfigurationIsVisible = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA2B = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAA2A;
+			buildPhases = (AAAAAAAAAAAAAAAAAAAAAA23, AAAAAAAAAAAAAAAAAAAAAA24, AAAAAAAAAAAAAAAAAAAAAA25, );
+			buildRules = ();
+			dependencies = (AAAAAAAAAAAAAAAAAAAAAA27, );
+			fileSystemSynchronizedGroups = (AAAAAAAAAAAAAAAAAAAAAAAD, );
+			name = ScallopClockTests;
+			packageProductDependencies = ();
+			productName = ScallopClockTests;
+			productReference = AAAAAAAAAAAAAAAAAAAAAA22;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		AAAAAAAAAAAAAAAAAAAAAA2C = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = ScallopClockUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA2D = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA2E = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA2F = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA30 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AAAAAAAAAAAAAAAAAAAAAA14;
+			proxyType = 1;
+			remoteGlobalIDString = AAAAAAAAAAAAAAAAAAAAAA1B;
+			remoteInfo = ScallopClock;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA31 = {
+			isa = PBXTargetDependency;
+			target = AAAAAAAAAAAAAAAAAAAAAA1B;
+			targetProxy = AAAAAAAAAAAAAAAAAAAAAA30;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA32 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SCALLOP_BUNDLE_ID).UITests";
+				TEST_TARGET_NAME = ScallopClock;
+			};
+		};
+		AAAAAAAAAAAAAAAAAAAAAA33 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SCALLOP_BUNDLE_ID).UITests";
+				TEST_TARGET_NAME = ScallopClock;
+			};
+		};
+		AAAAAAAAAAAAAAAAAAAAAA34 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAA32, AAAAAAAAAAAAAAAAAAAAAA33, );
+			defaultConfigurationName = Release;
+			defaultConfigurationIsVisible = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA35 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAA34;
+			buildPhases = (AAAAAAAAAAAAAAAAAAAAAA2D, AAAAAAAAAAAAAAAAAAAAAA2E, AAAAAAAAAAAAAAAAAAAAAA2F, );
+			buildRules = ();
+			dependencies = (AAAAAAAAAAAAAAAAAAAAAA31, );
+			fileSystemSynchronizedGroups = (AAAAAAAAAAAAAAAAAAAAAAAE, );
+			name = ScallopClockUITests;
+			packageProductDependencies = ();
+			productName = ScallopClockUITests;
+			productReference = AAAAAAAAAAAAAAAAAAAAAA2C;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		AAAAAAAAAAAAAAAAAAAAAA36 = {
+			isa = PBXGroup;
+			children = (AAAAAAAAAAAAAAAAAAAAAA10, AAAAAAAAAAAAAAAAAAAAAAA7, AAAAAAAAAAAAAAAAAAAAAA22, AAAAAAAAAAAAAAAAAAAAAA2C, );
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAA37 = {
+			isa = PBXGroup;
+			children = (AAAAAAAAAAAAAAAAAAAAAAAA, AAAAAAAAAAAAAAAAAAAAAAAB, AAAAAAAAAAAAAAAAAAAAAAAC, AAAAAAAAAAAAAAAAAAAAAAAD, AAAAAAAAAAAAAAAAAAAAAAAE, AAAAAAAAAAAAAAAAAAAAAAAF, AAAAAAAAAAAAAAAAAAAAAA36, );
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAA14 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2630;
+			};
+			buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAAA3;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, "zh-Hans", Base, );
+			mainGroup = AAAAAAAAAAAAAAAAAAAAAA37;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (AAAAAAAAAAAAAAAAAAAAAAA4, );
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AAAAAAAAAAAAAAAAAAAAAA36;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (AAAAAAAAAAAAAAAAAAAAAA1B, AAAAAAAAAAAAAAAAAAAAAA15, AAAAAAAAAAAAAAAAAAAAAA2B, AAAAAAAAAAAAAAAAAAAAAA35, );
+		};
+	};
+	rootObject = AAAAAAAAAAAAAAAAAAAAAA14;
+}

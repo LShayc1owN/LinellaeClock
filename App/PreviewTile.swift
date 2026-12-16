@@ -1,0 +1,42 @@
+import SwiftUI
+
+struct PreviewTile: View {
+    let settings: ClockSettings
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.timeZone) private var zone
+    @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        GeometryReader { proxy in
+            let side = min(proxy.size.width, proxy.size.height)
+            let tile = RoundedRectangle(cornerRadius: side * 0.225, style: .continuous)
+            let colors = settings.palette.colors(dark: scheme == .dark)
+            // The app has no wallpaper access. A soft multicolor backdrop makes both finishes visible.
+            LinearGradient(colors: [colors.minute, colors.face, colors.hour],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+            .overlay {
+                RadialGradient(colors: [Color(rgb: 0xA6C8EA), Color(rgb: 0x9CC4EE).opacity(0)],
+                               center: .topTrailing, startRadius: 0, endRadius: side * 0.88)
+                RadialGradient(colors: [Color(rgb: 0xFFDB9A), Color(rgb: 0xFFDC9C).opacity(0)],
+                               center: .bottomLeading, startRadius: 0, endRadius: side * 0.82)
+            }
+            .overlay(scheme == .dark ? Color.black.opacity(0.4) : Color.white.opacity(0.18))
+            .clipShape(tile)
+            .overlay { tile.strokeBorder(.white.opacity(0.36), lineWidth: 1) }
+            .shadow(color: colors.hour.opacity(0.15), radius: 22, y: 11)
+            .overlay {
+                // Date formatting is independent of frame cadence.
+                TimelineView(.periodic(from: .now, by: 1)) { tick in
+                    let label = ClockCalendar.label(for: tick.date, locale: locale, zone: zone)
+                    TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { frame in
+                        ClockFace(settings: settings, date: reduceMotion ? tick.date : frame.date,
+                                  zone: zone, dateLabel: label)
+                    }
+                    .accessibilityValue(Text(tick.date, style: .time))
+                }
+            }
+        }
+        .aspectRatio(1, contentMode: .fit)
+    }
+}
