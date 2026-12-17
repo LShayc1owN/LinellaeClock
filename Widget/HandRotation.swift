@@ -6,6 +6,7 @@ struct HandRotation: ViewModifier {
     let date: Date
     let zone: TimeZone
     let motion: HandMotion
+    let rim: ScallopRim?
 
     private var period: ClockHandPeriod {
         switch hand {
@@ -17,9 +18,10 @@ struct HandRotation: ViewModifier {
 
     func body(content: Content) -> some View {
         if hand == .second && motion == .tick {
-            TickingSeconds(content: content, zone: zone)
+            TickingSeconds(content: content, zone: zone, rim: rim)
         } else {
             content.clockHandRotationEffect(period: period, in: zone, anchor: .center)
+                .background { rim?.sweeping(in: zone) }
         }
     }
 }
@@ -30,6 +32,7 @@ struct HandRotation: ViewModifier {
 private struct TickingSeconds<Content: View>: View {
     let content: Content
     let zone: TimeZone
+    let rim: ScallopRim?
 
     var body: some View {
         GeometryReader { proxy in
@@ -46,6 +49,7 @@ private struct TickingSeconds<Content: View>: View {
                     let center = Angle.degrees(angle + 3)
                     content
                         .rotationEffect(.degrees(angle))
+                        .background { rim?.at(angle) }
                         .offset(y: -radius)
                         .scaleEffect(x: -1, y: 1)
                         .clockHandRotationEffect(period: .secondHand, in: zone)
@@ -62,5 +66,31 @@ private struct TickingSeconds<Content: View>: View {
             .clockHandRotationEffect(period: .secondHand, in: zone)
             .offset(y: radius)
         }
+    }
+}
+
+@MainActor
+private extension ScallopRim {
+    // WidgetKit rotates layers between timeline entries. Keep the scallop fixed
+    // and rotate the sectors inside it. Narrower strokes extend into the gaps
+    // to approximate the same round caps without a per-frame path update.
+    func sweeping(in zone: TimeZone) -> some View {
+        ZStack {
+            band(width: 6, extensionLength: 0, zone: zone)
+            band(width: 5, extensionLength: 1.7, zone: zone)
+            band(width: 3, extensionLength: 2.6, zone: zone)
+        }
+        .compositingGroup()
+        .opacity(opacity)
+    }
+
+    private func band(width: CGFloat, extensionLength: CGFloat, zone: TimeZone) -> some View {
+        RimSectors(dateSpan: sectors.dateSpan, dotDiameter: sectors.dotDiameter, inset: -extensionLength)
+            .fill(color)
+            .clockHandRotationEffect(period: .secondHand, in: zone)
+            .mask {
+                ScallopShape().stroke(lineWidth: width * scale)
+                    .frame(width: 369 * scale, height: 369 * scale)
+            }
     }
 }

@@ -43,8 +43,35 @@ struct PreviewTile: View {
                     }
                     .accessibilityValue(Text(tick.date, style: .time))
                 }
+                .modifier(PreviewHandGesture(side: side, settings: settings))
             }
         }
         .aspectRatio(1, contentMode: .fit)
+    }
+}
+
+private struct PreviewHandGesture: ViewModifier {
+    let side: CGFloat
+    let settings: ClockSettings
+    @Environment(\.timeZone) private var zone
+    @GestureState private var drag: HandDrag?
+
+    func body(content: Content) -> some View {
+        content
+            .environment(\.previewDrag, drag)
+            .contentShape(Circle())
+            .gesture(
+                DragGesture(minimumDistance: 0)
+                    .updating($drag) { value, state, transaction in
+                        transaction.disablesAnimations = true
+                        if state == nil {
+                            state = HandDrag(start: value.startLocation, side: side, settings: settings,
+                                             date: .now, zone: zone)
+                        }
+                        state?.move(to: value.location)
+                    }
+            )
+            .sensoryFeedback(.impact(weight: .light), trigger: drag?.hand) { _, hand in hand != nil }
+            .accessibilityIdentifier("preview.clock")
     }
 }

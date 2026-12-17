@@ -18,6 +18,38 @@ struct DialTests {
         }
     }
 
+    @Test func switchingOutlinePositionsPreservesTheOrbit() {
+        var settings = ClockSettings(outline: true)
+        for position in [DialPosition.outer, .middle, .inner, .middle, .outer, .middle] {
+            settings.position = position
+            #expect(settings.reach(of: .second) == position.layout.dotRadius)
+            #expect(settings.usesRimGaps == (position == .middle))
+        }
+        settings.outline = false
+        #expect(!settings.usesRimGaps)
+        #expect(settings.reach(of: .second) == 190)
+    }
+
+    @Test func gapsFollowBothMarkers() {
+        let rect = CGRect(x: 0, y: 0, width: 494, height: 494)
+        let sectors = RimSectors(dateSpan: 160, dotDiameter: 45)
+        for second in 0..<60 {
+            let angle = Double(second) * 6
+            let path = OpenScallop(sectors: sectors, degrees: angle).path(in: rect)
+            let stroke = path.strokedPath(StrokeStyle(lineWidth: 6, lineCap: .round))
+            func hitsRim(_ degrees: Double) -> Bool {
+                let a = degrees * .pi / 180
+                return (170...188).contains { r in
+                    stroke.contains(CGPoint(x: 247 + Double(r) * sin(a), y: 247 - Double(r) * cos(a)))
+                }
+            }
+            #expect(!hitsRim(angle))
+            #expect(!hitsRim(angle + 180))
+            #expect(hitsRim(angle + 90))
+            #expect(hitsRim(angle - 90))
+        }
+    }
+
     @Test func numeralStrokesAndCounters() {
         let path = HourNumerals().path(in: CGRect(x: 0, y: 0, width: 371, height: 371))
         // Check the terminals of 12, 3, 6 and 9, including both diagonal tails.

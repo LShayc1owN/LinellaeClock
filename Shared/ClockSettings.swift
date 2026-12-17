@@ -114,6 +114,24 @@ struct ClockSettings: Equatable, Sendable {
 
     var outlinedMinute: Bool { handStyle == .outline }
 
+    var usesRimGaps: Bool { dial == .scallop && outline && position == .middle }
+
+    // Distances from the pivot to the hand tips (or seconds dot) in the 494-unit dial.
+    func reach(of hand: Hand) -> CGFloat {
+        if dial == .scallop {
+            switch hand {
+            case .hour: return position.layout.hourReach
+            case .minute: return position.layout.minuteReach
+            case .second: return position.layout.dotRadius
+            }
+        }
+        switch hand {
+        case .hour: return 76
+        case .minute: return 127
+        case .second: return 135
+        }
+    }
+
     var previewURL: URL? {
         var components = URLComponents()
         components.scheme = "linellaeclock"

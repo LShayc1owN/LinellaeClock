@@ -26,10 +26,11 @@ struct ScallopShape: Shape {
 }
 
 private struct DialDate: View {
-    let label: String
     let scale: CGFloat
     let radius: CGFloat
     let fontSize: CGFloat
+    let span: CGFloat
+    private let glyphs: [Glyph]
 
     private struct Glyph: Identifiable {
         let id: Int
@@ -38,7 +39,10 @@ private struct DialDate: View {
     }
 
     // Measure at the reference size so the arc stays identical at every widget size.
-    private var glyphs: [Glyph] {
+    init(label: String, scale: CGFloat, radius: CGFloat, fontSize: CGFloat) {
+        self.scale = scale
+        self.radius = radius
+        self.fontSize = fontSize
         let font = UIFont.systemFont(ofSize: fontSize, weight: .medium)
         let advances = label.indices.map { index in
             let character = label[index]
@@ -47,8 +51,9 @@ private struct DialDate: View {
             return width + (character.isLetter ? fontSize / 11 : 0)
         }
         // Optical centering accounts for the side bearings of the weekday and day.
-        var cursor = 2 - advances.reduce(0, +) / 2
-        return zip(label.indices, advances).compactMap { index, width in
+        span = advances.reduce(0, +)
+        var cursor = 2 - span / 2
+        glyphs = zip(label.indices, advances).compactMap { index, width in
             defer { cursor += width }
             guard !label[index].isWhitespace else { return nil }
             let angle = Angle.radians(Double.pi + Double((cursor + width / 2) / radius))
@@ -100,17 +105,13 @@ struct ClockFace: View {
         .accessibilityLabel(Text(verbatim: dateLabel))
     }
 
-    // A stroke through the middle orbit would bisect the date and seconds ring.
-    private var separateRim: Bool {
-        settings.outline && settings.position == .middle
-    }
-
     @ViewBuilder
     private func dialBackground(scale: CGFloat) -> some View {
         switch settings.dial {
         case .scallop:
-            surface(ScallopShape(), scale: scale)
-                .scaleEffect(separateRim ? 0.93 : 1)
+            if !settings.usesRimGaps {
+                surface(ScallopShape(), scale: scale)
+            }
         case .clover:
             surface(CloverShape(), scale: scale)
         case .numeral:
@@ -145,12 +146,16 @@ struct ClockFace: View {
         }
     }
 
+    private var outlineOpacity: Double {
+        settings.finish == .solid || reduceTransparency ? 0.86 : 0.55
+    }
+
     @ViewBuilder
     private func surface<S: Shape>(_ shape: S, scale: CGFloat) -> some View {
         let solid = settings.finish == .solid || reduceTransparency
         if settings.outline {
             shape.stroke(accented ? .white : colors.hour, lineWidth: 6 * scale)
-                .opacity(solid ? 0.86 : 0.55)
+                .opacity(outlineOpacity)
         } else {
             shape.fill(accented ? .white : colors.face)
                 .opacity(accented ? (solid ? 0.31 : 0.15) : (solid ? 1 : 0.68))
@@ -159,11 +164,14 @@ struct ClockFace: View {
 
     @ViewBuilder
     private func scallopHands(side: CGFloat, scale: CGFloat) -> some View {
-        let layout = settings.position.layout
         let inside = settings.position == .inner
-        let diameter = (inside ? 35 : 45) * scale
-        let dotRadius = separateRim ? 204 : layout.dotRadius
-        let dateRadius = separateRim ? 202 : layout.dateRadius
+        let diameter: CGFloat = inside ? 35 : 45
+        let label = DialDate(label: dateLabel, scale: scale, radius: settings.position.layout.dateRadius,
+                             fontSize: inside ? 35 : 44)
+        let rim = settings.usesRimGaps ? ScallopRim(
+            sectors: RimSectors(dateSpan: label.span, dotDiameter: diameter), scale: scale,
+            color: accented ? .white : colors.hour, opacity: outlineOpacity
+        ) : nil
         ZStack {
             Group {
                 if settings.handStyle == .outline {
@@ -172,18 +180,17 @@ struct ClockFace: View {
                     Circle().fill(colors.dot)
                 }
             }
-            .frame(width: diameter, height: diameter)
-            .offset(y: -dotRadius * scale)
+            .frame(width: diameter * scale, height: diameter * scale)
+            .offset(y: -settings.reach(of: .second) * scale)
             .widgetAccentable()
-            DialDate(label: dateLabel, scale: scale, radius: dateRadius, fontSize: inside ? 35 : 44)
-                .foregroundStyle(colors.ink)
+            label.foregroundStyle(colors.ink)
         }
         .frame(width: side, height: side)
-        .modifier(rotation(.second))
+        .modifier(rotation(.second, rim: rim))
 
-        pointer(reach: layout.hourReach, width: 31, side: side, color: colors.hour, hollow: settings.outlinedHour)
+        pointer(.hour, width: 31, side: side, color: colors.hour, hollow: settings.outlinedHour)
             .modifier(rotation(.hour))
-        pointer(reach: layout.minuteReach, width: 31, side: side, color: colors.minute, hollow: settings.outlinedMinute)
+        pointer(.minute, width: 31, side: side, color: colors.minute, hollow: settings.outlinedMinute)
             .widgetAccentable()
             .modifier(rotation(.minute))
     }
@@ -191,25 +198,26 @@ struct ClockFace: View {
     @ViewBuilder
     private func classicHands(side: CGFloat, scale: CGFloat) -> some View {
         let day = settings.dial == .day
-        pointer(reach: 76, width: day ? 26 : 22, side: side, color: colors.hour, hollow: settings.outlinedHour)
+        pointer(.hour, width: day ? 26 : 22, side: side, color: colors.hour, hollow: settings.outlinedHour)
             .modifier(rotation(.hour))
-        pointer(reach: 127, width: settings.outlinedMinute ? 11 : 6, side: side,
+        pointer(.minute, width: settings.outlinedMinute ? 11 : 6, side: side,
                 color: colors.ink, hollow: settings.outlinedMinute)
             .widgetAccentable()
             .modifier(rotation(.minute))
         ZStack {
-            pointer(reach: 135, width: 1.8, side: side, color: colors.dot, hollow: false)
+            pointer(.second, width: 1.8, side: side, color: colors.dot, hollow: false)
             Circle().fill(colors.dot).frame(width: 10 * scale, height: 10 * scale)
         }
         .modifier(rotation(.second))
     }
 
-    private func rotation(_ hand: Hand) -> HandRotation {
-        HandRotation(hand: hand, date: date, zone: zone, motion: settings.motion)
+    private func rotation(_ hand: Hand, rim: ScallopRim? = nil) -> HandRotation {
+        HandRotation(hand: hand, date: date, zone: zone, motion: settings.motion, rim: rim)
     }
 
-    private func pointer(reach: CGFloat, width: CGFloat, side: CGFloat, color: Color, hollow: Bool) -> some View {
+    private func pointer(_ hand: Hand, width: CGFloat, side: CGFloat, color: Color, hollow: Bool) -> some View {
         let scale = side / 494
+        let reach = settings.reach(of: hand)
         return Group {
             if hollow {
                 Capsule().strokeBorder(color, lineWidth: min(5, width / 4) * scale)

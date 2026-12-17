@@ -1,6 +1,6 @@
 # LinellaeClock
 
-LinellaeClock 是一款受 Material You 启发的 iPhone 主屏幕时钟组件，支持 iOS 18.0 及以上版本。提供花边、大数字、日期窗和四叶草四款表盘，每款都可切换实心和空心。
+Google Clock 这个造型真的有点神经。把它放到 iOS 主屏幕后，和一排一本正经的系统图标放在一起，反而更好笑了。LinellaeClock 把这种违和感认真做成了一个时钟组件，支持 iOS 18.0 及以上版本，提供花边、大数字、日期窗和四叶草四款表盘，每款都可切换实心和空心。
 
 ![花边、大数字、日期窗、四叶草四款表盘与实心、空心指针组合](Previews/DialCombinations.png)
 
